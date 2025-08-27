@@ -47,7 +47,7 @@ export function createFactory<CreateInputType, ReturnModelType>(
     if (includes) prismaOptions.include = includes;
 
     if (hooks.beforeCreate) {
-      data = hooks.beforeCreate(data);
+      data = await Promise.resolve(hooks.beforeCreate(data));
     }
 
     const prismaModel = camelCase(modelName);
@@ -58,7 +58,7 @@ export function createFactory<CreateInputType, ReturnModelType>(
     });
 
     if (hooks.afterCreate) {
-      result = hooks.afterCreate(result);
+      result = await Promise.resolve(hooks.afterCreate(result));
     }
 
     return result as ReturnModelType;

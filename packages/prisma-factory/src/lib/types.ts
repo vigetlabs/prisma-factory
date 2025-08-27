@@ -9,8 +9,8 @@ export interface CreateFactoryOptions {
 }
 
 export interface CreateFactoryHooks<CreateInputType, ReturnModelType> {
-  beforeCreate?: (attrs: CreateInputType) => CreateInputType;
-  afterCreate?: (data: ReturnModelType) => ReturnModelType;
+  beforeCreate?: (attrs: CreateInputType) => Promise<CreateInputType> | CreateInputType;
+  afterCreate?: (data: ReturnModelType) => Promise<ReturnModelType> | ReturnModelType;
 }
 
 export interface CreateFactoryReturn<CreateInputType, ReturnModelType> {
